@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SplitMate — Friendly Shared Expense Splitting</title>
+  <meta
+    name="description"
+    content="Track shared spending, split expenses fairly, and see the simplest way to settle up with roommates, friends, and travel companions."
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <div id="app-root" class="app-shell">
+    <div class="loading-state" aria-live="polite">
+      <div class="skeleton-bar"></div>
+      <div class="skeleton-card"></div>
+    </div>
+  </div>
+
+  <!-- Live feedback toast -->
+  <div
+    id="toast-region"
+    class="toast-region"
+    role="status"
+    aria-live="polite"
+    hidden
+  >
+    <div class="toast-box">
+      <span id="toast-icon" class="toast-icon" aria-hidden="true"></span>
+      <span id="toast-text" class="toast-text"></span>
+      <button
+        id="toast-dismiss"
+        type="button"
+        class="toast-dismiss"
+        aria-label="Dismiss notification"
+      >
+        &times;
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal container -->
+  <div
+    id="modal-backdrop"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div id="modal-panel" class="modal-panel"></div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
